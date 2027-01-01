@@ -1,50 +1,41 @@
-MaineDOT Kennebec County Corridor & Multimodal Screening Portfolio
+MaineDOT Kennebec County Corridor & Safety GIS Portfolio
 
-Author: Micah Josche Smith, P.E. (MSPM, BBA, Lean Six Sigma Green Belt)
-Location: Readfield, Maine
-Tools & Standards: QGIS 3.44.15 LTR · Python (GeoPandas) · NAD83 / UTM Zone 19N (EPSG:26919) · AASHTO / MUTCD / PROWAG / NEVI
+Author: Micah Josche Smith, P.E., MSPM, Lean Six Sigma Green Belt
+Target Role: Transportation / Highway Program Engineering — Maine Department of Transportation (MaineDOT)
+Coordinate Reference System: NAD83 / UTM Zone 19N (EPSG:26919)
+Software & Stack: QGIS 3.44 LTR, Python 3 (GeoPandas, Rasterio, Pandas, GeoPy), ArcGIS REST Services, SQL/QGIS Expressions
 
-Portfolio Overview
+Executive Overview
 
-This repository contains four applied transportation engineering and GIS screening studies analyzing highway capacity, culvert detour resilience, pedestrian walksheds, and electric vehicle charging equity across Kennebec County, Maine (Augusta, Hallowell, Manchester, Winthrop, and Readfield). Every spatial layer was standardized to NAD83 / UTM Zone 19N (EPSG:26919) and verified via automated Python geometry and attribute QA/QC checks (04_qa_check_layers.py) prior to cartographic production.
+This six-project spatial engineering portfolio evaluates corridor capacity, rural culvert detour resilience, multimodal walkability, alternative fuel infrastructure, environmental/terrain viability, and intersection crash safety across Kennebec County, Maine (including targeted corridor screening across Augusta, Manchester, Winthrop, and Readfield). Every workflow adheres to reproducible directory architecture (00_Raw_Data through 06_Scripts), standardized EPSG:26919 planar projection, and 300 dpi ANSI B (17" × 11") cartographic reporting paired with documented technical write-ups.
 
-Featured Engineering Studies
+Portfolio Project Index (Projects 01–06)
 
 
-1. ME Route 17 & US Route 202 Capital Corridor Bottleneck Screening
+#	Project Directory	Engineering Focus & Methodology	Key Quantitative Findings	Deliverables
+01
+	01_Corridor_Bottleneck_Screening	Peak-hour Volume-to-Capacity (V/C) proxy (K = 10%), AADT to FAADT conversion, and retrograde arterial screening	Evaluated 775 roadway segments across US Route 202 and ME Route 17; isolated peak-hour capacity bottlenecks and retrograde flow segments	Print Layout PDF, Technical Write-Up, Python ETL
+02
+	02_Culvert_Detour_Resilience	Shortest-path network routing (QNEAT3) simulating rural culvert closures and emergency detour mileage/time impacts	Quantified excess detour distance and travel-time penalties across rural Kennebec stream crossings to prioritize redundant links	Print Layout PDF, Technical Write-Up, Network Scripts
+03
+	03_First_Last_Mile_Walkshed	5-minute and 10-minute pedestrian network walksheds vs. Euclidean buffers across civic, municipal, and school destinations	Evaluated 13 civic/school hubs; demonstrated how network barriers overstate access under straight-line buffers	Print Layout PDF, Technical Write-Up, Walkshed Analysis
+04
+	04_Alt_Fuel_Corridor_Equity	NEVI corridor drive-sheds and charging station redundancy screening across regional highway gateways	Mapped EV charging coverage gaps and rural equity access along I-95, US 202, and ME 17 corridors	Print Layout PDF, Technical Write-Up, Drive-Shed Scripts
+05
+	05_Erosion_Wildlife_Viability	Multi-criteria terrain screening combining NRCS SSURGO soil erodibility (K-Factor), DEM slope (%), and Maine IF&W wildlife habitat	Screened 73 ME011 soil units across 640 km²; flagged 185 Severe/High Erosion-Habitat Conflict zones (4,289.4 acres) intersecting Brook Trout & Deer Wintering areas	05_Erosion_Wildlife_Viability.pdf, WriteUp.pdf, 06_clip_lidar_dem.py, 07_build_ssurgo_kfactor.py
+06
+	06_Crash_Safety_Screening	Countywide High Crash Location (HCL, 2023–2025) geocoding, Equivalent Property Damage Only (EPDO) weighting, and HSIP countermeasure screening	Geocoded 57 of 57 Kennebec HCL intersections (1,263 total crashes, 368 injury crashes, 1,999 EPDO points); isolated 2 Tier 1 Critical (EPDO ≥ 150) and 4 Tier 2 High-Priority (EPDO 60–149) hotspots	06_Crash_Safety_Screening.pdf, WriteUp.pdf, 01_clipped_roads.py, 02_clean_hcl_addresses.py, 03_geocode_hcl_arcgis.py
 
-• Directory: 01_Route17_202_Bottlenecks/
-• Scope: Screened 775 roadway segments along ME Route 17 (0017X) and US Route 202 (0202X) using MaineDOT Forecasted Annual Average Daily Traffic (FAADT) converted to Design Hourly Volume (K = 10%) against baseline hourly capacity, overlaid with official MaineDOT Retrograde Arterials and Priority Mobility Corridors.
-• Key Findings: Identified severe peak-hour congestion clustering at the Manchester / Western Avenue convergence (V/C proxy up to 1.12), the Lewiston–Winthrop–Augusta US 202 commuter spine (0.53–0.95), and the eastern ME 17 / ME 32 Jefferson–Whitefield funnel (0.53–0.88), contrasting sharply with free-flowing rural feeder legs (0.02–0.35).
-• Deliverables: Project_01_Route17_202_Bottlenecks.pdf · MaineDOT_Project_01_Bottlenecks_Writeup.pdf
+ANSI B (431.8 mm × 279.4 mm) Engineering Layout Coordinate TableExport to Sheets
 
-2. Rural Culvert Vulnerability & Detour Resilience Screening (Readfield & Western Kennebec)
+Standardized Project Architecture
 
-• Directory: 02_Culvert_Bridge_Detours/
-• Scope: Evaluated MaineDOT Large Culverts across Readfield and western Kennebec County (ME 17, ME 41, ME 135) using shortest-path network detour modeling (Service Area / Shortest Path) to quantify added mileage and travel-time penalties (@ 40 mph) during hydraulic washouts or full-depth replacements.
-• Key Findings: Pinpointed critical single-point-of-failure crossings where arterial closures force multi-mile rural detours onto lower-capacity town roads, informing staged construction, temporary bypasses, and Stream Smart / AOP hydraulic upsizing.
-• Deliverables: Project_02_Culvert_Bridge_Detours.pdf · MaineDOT_Project_02_Culvert_Bridge_Detours_Writeup.pdf
-
-3. First/Last-Mile Walkshed & Destination Diversity Screening (Complete Streets & SRTS)
-
-• Directory: 03_First_Last_Mile_Walkshed/
-• Scope: Contrasted 5-minute (0.25 mi / 402.3 m) and 10-minute (0.50 mi / 804.7 m) Euclidean buffers against street-network Service Area walksheds (15 m snap tolerance) across 13 digitized civic, school, and downtown hubs in Augusta, Hallowell, Manchester, Winthrop, and Readfield, followed by a spatial intersection summary (Join Attributes by Location) measuring destination diversity (unique(hub_type)).
-• Key Findings: Quantified multi-category walkable cores (2+ hub types) in downtown Augusta, Winthrop, and Readfield Corner while exposing physical pedestrian severance caused by the Kennebec River (Augusta/Hallowell), high-speed US 202 / ME 41 / ME 133 crossings (Winthrop/Manchester), and ME 17 shoulder gaps between Readfield Corner and Maranacook Area Schools.
-• Deliverables: Project_03_First_Last_Mile_Walkshed.pdf (ANSI B 11"×17" 3-Panel Layout) · MaineDOT_Project_03_Technical_Writeup.pdf
-
-4. Alternative Fuel Corridor (NEVI) & Rural EV Equity Gap Screening
-
-• Directory: 04_EV_Corridor_Equity_Gap/
-• Scope: Audited 7 public EV charging hubs (36 total stalls) across central Kennebec County (24 DC Fast stalls 150–250 kW at I-95 Exit 112; 12 municipal Level 2 stalls 7 kW), modeling 5-minute (3.33 mi) and 10-minute (6.67 mi) network drive-sheds (@ 40 mph) alongside 2.5-mile and 5.0-mile multi-ring redundancy buffers (Join Attributes by Location).
-• Key Findings: Demonstrated 100% concentration of DC Fast charging along I-95 Exit 112, single-station diversion risk in Winthrop (1 Level 2 hub / 2 stalls), and a complete Rural EV Charging Desert across Readfield, Mount Vernon, Belgrade, and northern Manchester outside the 10-minute drive-shed.
-• Deliverables: Project_04_EV_Corridor_Equity_Gap.pdf (ANSI B 11"×17" Layout) · MaineDOT_Project_04_Technical_Writeup.pdf
-
-Repository Structure
-
+Each project directory follows an identical engineering data-management structure:
 Show Code
 Download diagram SVG
 
-Data Sources & Quality Assurance
+Authoritative Data Sources
 
-• Primary Data: MaineDOT Public Roads, Large Culverts, Retrograde Arterials, and Priority Mobility Corridors (MaineDOT GeoLibrary); OpenStreetMap (OSM) / National Renewable Energy Laboratory (AFDC) EV station attributes.
-• QA/QC Protocol: Automated Python verification (GeoPandas) enforcing EPSG:26919 projection consistency, null-geometry checks, and bounding-box validation prior to QGIS Print Layout export.
+• Transportation & Safety: MaineDOT Public Roads Network, MaineDOT AADT Traffic Counts, MaineDOT Public Crash Query Tool (2023–2025 High Crash Locations, CRF ≥ 1.00), Maine Stream Smart / Road-Stream Crossings
+• Terrain & Soils: NASA/USGS 30m Digital Elevation Model (DEM), USDA NRCS Soil Survey Geographic Database (SSURGO ME011 — Kennebec County)
+• Environmental & Habitat: Maine Department of Inland Fisheries & Wildlife (IF&W) Beginning with Habitat, Deer Wintering Areas, Wild Brook Trout Habitat, and Maine Conserved Lands
